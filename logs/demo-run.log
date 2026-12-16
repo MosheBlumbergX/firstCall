@@ -1,0 +1,373 @@
+
+[1m[36m=== 0. Start the wire tap on :19092, forwarding to the broker on :9093 ===[0m
+
+[1m[36m=== 1. Hand-built ApiVersions v99 (no such version): the UNSUPPORTED_VERSION fallback ===[0m
+sent ApiVersions v99 (50 byte frame); got 20 byte response, correlation_id=42, error_code=35
+
+[1m[36m=== 2. Hand-built ApiVersions v5 (what the Java client sends), 50 bytes of your own making ===[0m
+sent ApiVersions v5 (50 byte frame); got 880 byte response, correlation_id=42, error_code=0
+
+[1m[36m=== 3. The real KafkaProducer, first call: connect, ApiVersions, Metadata, InitProducerId, Produce ===[0m
+12:56:59.131 DEBUG Sender - [Producer clientId=first-call-demo] Starting Kafka producer I/O thread.
+12:56:59.204 DEBUG NetworkClient - [Producer clientId=first-call-demo] Initialize connection to node localhost:19092 (id: -1 rack: null isFenced: false) for sending metadata request
+12:56:59.204 DEBUG NetworkClient - [Producer clientId=first-call-demo] Initiating connection to node localhost:19092 (id: -1 rack: null isFenced: false) using address localhost/127.0.0.1
+12:56:59.214 DEBUG NetworkClient - [Producer clientId=first-call-demo] Completed connection to node -1. Fetching API versions.
+12:56:59.214 DEBUG NetworkClient - [Producer clientId=first-call-demo] Initiating API versions fetch from node -1.
+12:56:59.223 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending API_VERSIONS request with header RequestHeader(apiKey=API_VERSIONS, apiVersion=5, clientId=first-call-demo, correlationId=0, headerVersion=2) and timeout 30000 to node -1: ApiVersionsRequestData(clientSoftwareName='apache-kafka-java', clientSoftwareVersion='4.4.0', clusterId=null, nodeId=-1)
+12:56:59.240 DEBUG NetworkClient - [Producer clientId=first-call-demo] Received API_VERSIONS response from node -1 for request with header RequestHeader(apiKey=API_VERSIONS, apiVersion=5, clientId=first-call-demo, correlationId=0, headerVersion=2): ApiVersionsResponseData(errorCode=0, apiKeys=[ApiVersion(apiKey=0, minVersion=0, maxVersion=13), ApiVersion(apiKey=1, minVersion=4, maxVersion=18), ApiVersion(apiKey=2, minVersion=1, maxVersion=11), ApiVersion(apiKey=3, minVersion=0, maxVersion=13), ApiVersion(apiKey=8, minVersion=2, maxVersion=10), ApiVersion(apiKey=9, minVersion=1, maxVersion=10), ApiVersion(apiKey=10, minVersion=0, maxVersion=6), ApiVersion(apiKey=11, minVersion=0, maxVersion=9), ApiVersion(apiKey=12, minVersion=0, maxVersion=4), ApiVersion(apiKey=13, minVersion=0, maxVersion=5), ApiVersion(apiKey=14, minVersion=0, maxVersion=5), ApiVersion(apiKey=15, minVersion=0, maxVersion=6), ApiVersion(apiKey=16, minVersion=0, maxVersion=5), ApiVersion(apiKey=17, minVersion=0, maxVersion=1), ApiVersion(apiKey=18, minVersion=0, maxVersion=5), ApiVersion(apiKey=19, minVersion=2, maxVersion=7), ApiVersion(apiKey=20, minVersion=1, maxVersion=6), ApiVersion(apiKey=21, minVersion=0, maxVersion=2), ApiVersion(apiKey=22, minVersion=0, maxVersion=5), ApiVersion(apiKey=23, minVersion=2, maxVersion=4), ApiVersion(apiKey=24, minVersion=0, maxVersion=5), ApiVersion(apiKey=25, minVersion=0, maxVersion=4), ApiVersion(apiKey=26, minVersion=0, maxVersion=5), ApiVersion(apiKey=27, minVersion=1, maxVersion=2), ApiVersion(apiKey=28, minVersion=0, maxVersion=6), ApiVersion(apiKey=29, minVersion=1, maxVersion=3), ApiVersion(apiKey=30, minVersion=1, maxVersion=3), ApiVersion(apiKey=31, minVersion=1, maxVersion=3), ApiVersion(apiKey=32, minVersion=1, maxVersion=4), ApiVersion(apiKey=33, minVersion=0, maxVersion=2), ApiVersion(apiKey=34, minVersion=1, maxVersion=2), ApiVersion(apiKey=35, minVersion=1, maxVersion=5), ApiVersion(apiKey=36, minVersion=0, maxVersion=2), ApiVersion(apiKey=37, minVersion=0, maxVersion=3), ApiVersion(apiKey=38, minVersion=1, maxVersion=3), ApiVersion(apiKey=39, minVersion=1, maxVersion=2), ApiVersion(apiKey=40, minVersion=1, maxVersion=2), ApiVersion(apiKey=41, minVersion=1, maxVersion=3), ApiVersion(apiKey=42, minVersion=0, maxVersion=3), ApiVersion(apiKey=43, minVersion=0, maxVersion=2), ApiVersion(apiKey=44, minVersion=0, maxVersion=1), ApiVersion(apiKey=45, minVersion=0, maxVersion=1), ApiVersion(apiKey=46, minVersion=0, maxVersion=0), ApiVersion(apiKey=47, minVersion=0, maxVersion=0), ApiVersion(apiKey=48, minVersion=0, maxVersion=1), ApiVersion(apiKey=49, minVersion=0, maxVersion=1), ApiVersion(apiKey=50, minVersion=0, maxVersion=0), ApiVersion(apiKey=51, minVersion=0, maxVersion=0), ApiVersion(apiKey=55, minVersion=0, maxVersion=2), ApiVersion(apiKey=57, minVersion=0, maxVersion=2), ApiVersion(apiKey=60, minVersion=0, maxVersion=2), ApiVersion(apiKey=61, minVersion=0, maxVersion=0), ApiVersion(apiKey=64, minVersion=0, maxVersion=0), ApiVersion(apiKey=65, minVersion=0, maxVersion=0), ApiVersion(apiKey=66, minVersion=0, maxVersion=2), ApiVersion(apiKey=68, minVersion=0, maxVersion=1), ApiVersion(apiKey=69, minVersion=0, maxVersion=1), ApiVersion(apiKey=74, minVersion=0, maxVersion=1), ApiVersion(apiKey=75, minVersion=0, maxVersion=0), ApiVersion(apiKey=76, minVersion=1, maxVersion=1), ApiVersion(apiKey=77, minVersion=1, maxVersion=1), ApiVersion(apiKey=78, minVersion=1, maxVersion=2), ApiVersion(apiKey=79, minVersion=1, maxVersion=2), ApiVersion(apiKey=80, minVersion=0, maxVersion=1), ApiVersion(apiKey=81, minVersion=0, maxVersion=0), ApiVersion(apiKey=83, minVersion=0, maxVersion=0), ApiVersion(apiKey=84, minVersion=0, maxVersion=0), ApiVersion(apiKey=85, minVersion=0, maxVersion=1), ApiVersion(apiKey=86, minVersion=0, maxVersion=0), ApiVersion(apiKey=87, minVersion=0, maxVersion=1), ApiVersion(apiKey=88, minVersion=0, maxVersion=1), ApiVersion(apiKey=89, minVersion=0, maxVersion=1), ApiVersion(apiKey=90, minVersion=0, maxVersion=1), ApiVersion(apiKey=91, minVersion=0, maxVersion=0), ApiVersion(apiKey=92, minVersion=0, maxVersion=0), ApiVersion(apiKey=93, minVersion=0, maxVersion=0), ApiVersion(apiKey=94, minVersion=0, maxVersion=0)], throttleTimeMs=0, supportedFeatures=[SupportedFeatureKey(name='group.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='kraft.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='metadata.version', minVersion=7, maxVersion=33), SupportedFeatureKey(name='share.version', minVersion=0, maxVersion=2), SupportedFeatureKey(name='streams.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='transaction.version', minVersion=0, maxVersion=2), SupportedFeatureKey(name='eligible.leader.replicas.version', minVersion=0, maxVersion=1)], finalizedFeaturesEpoch=18, finalizedFeatures=[FinalizedFeatureKey(name='group.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='streams.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='transaction.version', maxVersionLevel=2, minVersionLevel=2), FinalizedFeatureKey(name='eligible.leader.replicas.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='share.version', maxVersionLevel=2, minVersionLevel=2), FinalizedFeatureKey(name='metadata.version', maxVersionLevel=33, minVersionLevel=33)], zkMigrationReady=false)
+12:56:59.251 DEBUG NetworkClient - [Producer clientId=first-call-demo] Node -1 has finalized features epoch: 18, finalized features: [FinalizedFeatureKey(name='group.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='streams.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='transaction.version', maxVersionLevel=2, minVersionLevel=2), FinalizedFeatureKey(name='eligible.leader.replicas.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='share.version', maxVersionLevel=2, minVersionLevel=2), FinalizedFeatureKey(name='metadata.version', maxVersionLevel=33, minVersionLevel=33)], supported features: [SupportedFeatureKey(name='group.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='kraft.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='metadata.version', minVersion=7, maxVersion=33), SupportedFeatureKey(name='share.version', minVersion=0, maxVersion=2), SupportedFeatureKey(name='streams.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='transaction.version', minVersion=0, maxVersion=2), SupportedFeatureKey(name='eligible.leader.replicas.version', minVersion=0, maxVersion=1)], API versions: (Produce(0): 0 to 13 [usable: 13], Fetch(1): 4 to 18 [usable: 18], ListOffsets(2): 1 to 11 [usable: 11], Metadata(3): 0 to 13 [usable: 13], OffsetCommit(8): 2 to 10 [usable: 10], OffsetFetch(9): 1 to 10 [usable: 10], FindCoordinator(10): 0 to 6 [usable: 6], JoinGroup(11): 0 to 9 [usable: 9], Heartbeat(12): 0 to 4 [usable: 4], LeaveGroup(13): 0 to 5 [usable: 5], SyncGroup(14): 0 to 5 [usable: 5], DescribeGroups(15): 0 to 6 [usable: 6], ListGroups(16): 0 to 5 [usable: 5], SaslHandshake(17): 0 to 1 [usable: 1], ApiVersions(18): 0 to 5 [usable: 5], CreateTopics(19): 2 to 7 [usable: 7], DeleteTopics(20): 1 to 6 [usable: 6], DeleteRecords(21): 0 to 2 [usable: 2], InitProducerId(22): 0 to 5 [usable: 5], OffsetForLeaderEpoch(23): 2 to 4 [usable: 4], AddPartitionsToTxn(24): 0 to 5 [usable: 5], AddOffsetsToTxn(25): 0 to 4 [usable: 4], EndTxn(26): 0 to 5 [usable: 5], WriteTxnMarkers(27): 1 to 2 [usable: 2], TxnOffsetCommit(28): 0 to 6 [usable: 6], DescribeAcls(29): 1 to 3 [usable: 3], CreateAcls(30): 1 to 3 [usable: 3], DeleteAcls(31): 1 to 3 [usable: 3], DescribeConfigs(32): 1 to 4 [usable: 4], AlterConfigs(33): 0 to 2 [usable: 2], AlterReplicaLogDirs(34): 1 to 2 [usable: 2], DescribeLogDirs(35): 1 to 5 [usable: 5], SaslAuthenticate(36): 0 to 2 [usable: 2], CreatePartitions(37): 0 to 3 [usable: 3], CreateDelegationToken(38): 1 to 3 [usable: 3], RenewDelegationToken(39): 1 to 2 [usable: 2], ExpireDelegationToken(40): 1 to 2 [usable: 2], DescribeDelegationToken(41): 1 to 3 [usable: 3], DeleteGroups(42): 0 to 3 [usable: 3], ElectLeaders(43): 0 to 2 [usable: 2], IncrementalAlterConfigs(44): 0 to 1 [usable: 1], AlterPartitionReassignments(45): 0 to 1 [usable: 1], ListPartitionReassignments(46): 0 [usable: 0], OffsetDelete(47): 0 [usable: 0], DescribeClientQuotas(48): 0 to 1 [usable: 1], AlterClientQuotas(49): 0 to 1 [usable: 1], DescribeUserScramCredentials(50): 0 [usable: 0], AlterUserScramCredentials(51): 0 [usable: 0], DescribeQuorum(55): 0 to 2 [usable: 2], UpdateFeatures(57): 0 to 2 [usable: 2], DescribeCluster(60): 0 to 2 [usable: 2], DescribeProducers(61): 0 [usable: 0], UnregisterBroker(64): 0 [usable: 0], DescribeTransactions(65): 0 [usable: 0], ListTransactions(66): 0 to 2 [usable: 2], ConsumerGroupHeartbeat(68): 0 to 1 [usable: 1], ConsumerGroupDescribe(69): 0 to 1 [usable: 1], GetTelemetrySubscriptions(71): UNSUPPORTED, PushTelemetry(72): UNSUPPORTED, ListConfigResources(74): 0 to 1 [usable: 1], DescribeTopicPartitions(75): 0 [usable: 0], ShareGroupHeartbeat(76): 1 [usable: 1], ShareGroupDescribe(77): 1 [usable: 1], ShareFetch(78): 1 to 2 [usable: 2], ShareAcknowledge(79): 1 to 2 [usable: 2], AddRaftVoter(80): 0 to 1 [usable: 1], RemoveRaftVoter(81): 0 [usable: 0], InitializeShareGroupState(83): 0 [usable: 0], ReadShareGroupState(84): 0 [usable: 0], WriteShareGroupState(85): 0 to 1 [usable: 1], DeleteShareGroupState(86): 0 [usable: 0], ReadShareGroupStateSummary(87): 0 to 1 [usable: 1], StreamsGroupHeartbeat(88): 0 to 1 [usable: 1], StreamsGroupDescribe(89): 0 to 1 [usable: 1], DescribeShareGroupOffsets(90): 0 to 1 [usable: 1], AlterShareGroupOffsets(91): 0 [usable: 0], DeleteShareGroupOffsets(92): 0 [usable: 0], StreamsGroupTopologyDescriptionUpdate(93): 0 [usable: 0], UnregisterController(94): 0 [usable: 0]).
+12:56:59.253 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending metadata request MetadataRequestData(topics=[MetadataRequestTopic(topicId=AAAAAAAAAAAAAAAAAAAAAA, name='first-call')], allowAutoTopicCreation=true, includeClusterAuthorizedOperations=false, includeTopicAuthorizedOperations=false) to node localhost:19092 (id: -1 rack: null isFenced: false)
+12:56:59.253 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending METADATA request with header RequestHeader(apiKey=METADATA, apiVersion=13, clientId=first-call-demo, correlationId=1, headerVersion=2) and timeout 30000 to node -1: MetadataRequestData(topics=[MetadataRequestTopic(topicId=AAAAAAAAAAAAAAAAAAAAAA, name='first-call')], allowAutoTopicCreation=true, includeClusterAuthorizedOperations=false, includeTopicAuthorizedOperations=false)
+12:56:59.253 DEBUG NetworkClient - [Producer clientId=first-call-demo] Give up sending telemetry request since no node is available
+12:56:59.254 DEBUG Sender - [Producer clientId=first-call-demo] Sending transactional request InitProducerIdRequestData(transactionalId=null, transactionTimeoutMs=2147483647, producerId=-1, producerEpoch=-1, enable2Pc=false, keepPreparedTxn=false) to node localhost:19092 (id: -1 rack: null isFenced: false) with correlation ID 2
+12:56:59.254 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending INIT_PRODUCER_ID request with header RequestHeader(apiKey=INIT_PRODUCER_ID, apiVersion=5, clientId=first-call-demo, correlationId=2, headerVersion=2) and timeout 30000 to node -1: InitProducerIdRequestData(transactionalId=null, transactionTimeoutMs=2147483647, producerId=-1, producerEpoch=-1, enable2Pc=false, keepPreparedTxn=false)
+12:56:59.255 DEBUG NetworkClient - [Producer clientId=first-call-demo] Give up sending telemetry request since no node is available
+12:56:59.255 DEBUG NetworkClient - [Producer clientId=first-call-demo] Version mismatch when attempting to send GetTelemetrySubscriptionsRequestData(clientInstanceId=AAAAAAAAAAAAAAAAAAAAAA) with correlation id 3 to -1
+org.apache.kafka.common.errors.UnsupportedVersionException: The node does not support GET_TELEMETRY_SUBSCRIPTIONS
+12:56:59.272 DEBUG NetworkClient - [Producer clientId=first-call-demo] Received METADATA response from node -1 for request with header RequestHeader(apiKey=METADATA, apiVersion=13, clientId=first-call-demo, correlationId=1, headerVersion=2): MetadataResponseData(throttleTimeMs=0, brokers=[MetadataResponseBroker(nodeId=1, host='localhost', port=19092, rack=null)], clusterId='5L6g3nShT-eMCtK--X86sw', controllerId=1, topics=[MetadataResponseTopic(errorCode=3, name='first-call', topicId=AAAAAAAAAAAAAAAAAAAAAA, isInternal=false, partitions=[], topicAuthorizedOperations=-2147483648)], clusterAuthorizedOperations=-2147483648, errorCode=0)
+12:56:59.273 WARN NetworkClient - [Producer clientId=first-call-demo] The metadata response from the cluster reported a recoverable issue with correlation id 1 : {first-call=UNKNOWN_TOPIC_OR_PARTITION}
+12:56:59.273 DEBUG Metadata - [Producer clientId=first-call-demo] Requesting metadata update for topic first-call due to error UNKNOWN_TOPIC_OR_PARTITION
+12:56:59.274 INFO Metadata - [Producer clientId=first-call-demo] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+12:56:59.274 DEBUG Metadata - [Producer clientId=first-call-demo] Updated cluster metadata updateVersion 2 to MetadataSnapshot{clusterId='5L6g3nShT-eMCtK--X86sw', nodes={1=localhost:19092 (id: 1 rack: null isFenced: false)}, partitions=[], controller=localhost:19092 (id: 1 rack: null isFenced: false)}
+12:56:59.275 DEBUG NetworkClient - [Producer clientId=first-call-demo] Received INIT_PRODUCER_ID response from node -1 for request with header RequestHeader(apiKey=INIT_PRODUCER_ID, apiVersion=5, clientId=first-call-demo, correlationId=2, headerVersion=2): InitProducerIdResponseData(throttleTimeMs=0, errorCode=14, producerId=-1, producerEpoch=-1, ongoingTxnProducerId=-1, ongoingTxnProducerEpoch=-1)
+12:56:59.275 DEBUG NetworkClient - [Producer clientId=first-call-demo] Initiating connection to node localhost:19092 (id: 1 rack: null isFenced: false) using address localhost/127.0.0.1
+12:56:59.277 DEBUG NetworkClient - [Producer clientId=first-call-demo] Completed connection to node 1. Fetching API versions.
+12:56:59.277 DEBUG NetworkClient - [Producer clientId=first-call-demo] Initiating API versions fetch from node 1.
+12:56:59.277 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending API_VERSIONS request with header RequestHeader(apiKey=API_VERSIONS, apiVersion=5, clientId=first-call-demo, correlationId=4, headerVersion=2) and timeout 30000 to node 1: ApiVersionsRequestData(clientSoftwareName='apache-kafka-java', clientSoftwareVersion='4.4.0', clusterId='5L6g3nShT-eMCtK--X86sw', nodeId=1)
+12:56:59.279 DEBUG NetworkClient - [Producer clientId=first-call-demo] Received API_VERSIONS response from node 1 for request with header RequestHeader(apiKey=API_VERSIONS, apiVersion=5, clientId=first-call-demo, correlationId=4, headerVersion=2): ApiVersionsResponseData(errorCode=0, apiKeys=[ApiVersion(apiKey=0, minVersion=0, maxVersion=13), ApiVersion(apiKey=1, minVersion=4, maxVersion=18), ApiVersion(apiKey=2, minVersion=1, maxVersion=11), ApiVersion(apiKey=3, minVersion=0, maxVersion=13), ApiVersion(apiKey=8, minVersion=2, maxVersion=10), ApiVersion(apiKey=9, minVersion=1, maxVersion=10), ApiVersion(apiKey=10, minVersion=0, maxVersion=6), ApiVersion(apiKey=11, minVersion=0, maxVersion=9), ApiVersion(apiKey=12, minVersion=0, maxVersion=4), ApiVersion(apiKey=13, minVersion=0, maxVersion=5), ApiVersion(apiKey=14, minVersion=0, maxVersion=5), ApiVersion(apiKey=15, minVersion=0, maxVersion=6), ApiVersion(apiKey=16, minVersion=0, maxVersion=5), ApiVersion(apiKey=17, minVersion=0, maxVersion=1), ApiVersion(apiKey=18, minVersion=0, maxVersion=5), ApiVersion(apiKey=19, minVersion=2, maxVersion=7), ApiVersion(apiKey=20, minVersion=1, maxVersion=6), ApiVersion(apiKey=21, minVersion=0, maxVersion=2), ApiVersion(apiKey=22, minVersion=0, maxVersion=5), ApiVersion(apiKey=23, minVersion=2, maxVersion=4), ApiVersion(apiKey=24, minVersion=0, maxVersion=5), ApiVersion(apiKey=25, minVersion=0, maxVersion=4), ApiVersion(apiKey=26, minVersion=0, maxVersion=5), ApiVersion(apiKey=27, minVersion=1, maxVersion=2), ApiVersion(apiKey=28, minVersion=0, maxVersion=6), ApiVersion(apiKey=29, minVersion=1, maxVersion=3), ApiVersion(apiKey=30, minVersion=1, maxVersion=3), ApiVersion(apiKey=31, minVersion=1, maxVersion=3), ApiVersion(apiKey=32, minVersion=1, maxVersion=4), ApiVersion(apiKey=33, minVersion=0, maxVersion=2), ApiVersion(apiKey=34, minVersion=1, maxVersion=2), ApiVersion(apiKey=35, minVersion=1, maxVersion=5), ApiVersion(apiKey=36, minVersion=0, maxVersion=2), ApiVersion(apiKey=37, minVersion=0, maxVersion=3), ApiVersion(apiKey=38, minVersion=1, maxVersion=3), ApiVersion(apiKey=39, minVersion=1, maxVersion=2), ApiVersion(apiKey=40, minVersion=1, maxVersion=2), ApiVersion(apiKey=41, minVersion=1, maxVersion=3), ApiVersion(apiKey=42, minVersion=0, maxVersion=3), ApiVersion(apiKey=43, minVersion=0, maxVersion=2), ApiVersion(apiKey=44, minVersion=0, maxVersion=1), ApiVersion(apiKey=45, minVersion=0, maxVersion=1), ApiVersion(apiKey=46, minVersion=0, maxVersion=0), ApiVersion(apiKey=47, minVersion=0, maxVersion=0), ApiVersion(apiKey=48, minVersion=0, maxVersion=1), ApiVersion(apiKey=49, minVersion=0, maxVersion=1), ApiVersion(apiKey=50, minVersion=0, maxVersion=0), ApiVersion(apiKey=51, minVersion=0, maxVersion=0), ApiVersion(apiKey=55, minVersion=0, maxVersion=2), ApiVersion(apiKey=57, minVersion=0, maxVersion=2), ApiVersion(apiKey=60, minVersion=0, maxVersion=2), ApiVersion(apiKey=61, minVersion=0, maxVersion=0), ApiVersion(apiKey=64, minVersion=0, maxVersion=0), ApiVersion(apiKey=65, minVersion=0, maxVersion=0), ApiVersion(apiKey=66, minVersion=0, maxVersion=2), ApiVersion(apiKey=68, minVersion=0, maxVersion=1), ApiVersion(apiKey=69, minVersion=0, maxVersion=1), ApiVersion(apiKey=74, minVersion=0, maxVersion=1), ApiVersion(apiKey=75, minVersion=0, maxVersion=0), ApiVersion(apiKey=76, minVersion=1, maxVersion=1), ApiVersion(apiKey=77, minVersion=1, maxVersion=1), ApiVersion(apiKey=78, minVersion=1, maxVersion=2), ApiVersion(apiKey=79, minVersion=1, maxVersion=2), ApiVersion(apiKey=80, minVersion=0, maxVersion=1), ApiVersion(apiKey=81, minVersion=0, maxVersion=0), ApiVersion(apiKey=83, minVersion=0, maxVersion=0), ApiVersion(apiKey=84, minVersion=0, maxVersion=0), ApiVersion(apiKey=85, minVersion=0, maxVersion=1), ApiVersion(apiKey=86, minVersion=0, maxVersion=0), ApiVersion(apiKey=87, minVersion=0, maxVersion=1), ApiVersion(apiKey=88, minVersion=0, maxVersion=1), ApiVersion(apiKey=89, minVersion=0, maxVersion=1), ApiVersion(apiKey=90, minVersion=0, maxVersion=1), ApiVersion(apiKey=91, minVersion=0, maxVersion=0), ApiVersion(apiKey=92, minVersion=0, maxVersion=0), ApiVersion(apiKey=93, minVersion=0, maxVersion=0), ApiVersion(apiKey=94, minVersion=0, maxVersion=0)], throttleTimeMs=0, supportedFeatures=[SupportedFeatureKey(name='group.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='kraft.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='metadata.version', minVersion=7, maxVersion=33), SupportedFeatureKey(name='share.version', minVersion=0, maxVersion=2), SupportedFeatureKey(name='streams.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='transaction.version', minVersion=0, maxVersion=2), SupportedFeatureKey(name='eligible.leader.replicas.version', minVersion=0, maxVersion=1)], finalizedFeaturesEpoch=18, finalizedFeatures=[FinalizedFeatureKey(name='group.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='streams.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='transaction.version', maxVersionLevel=2, minVersionLevel=2), FinalizedFeatureKey(name='eligible.leader.replicas.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='share.version', maxVersionLevel=2, minVersionLevel=2), FinalizedFeatureKey(name='metadata.version', maxVersionLevel=33, minVersionLevel=33)], zkMigrationReady=false)
+12:56:59.280 DEBUG NetworkClient - [Producer clientId=first-call-demo] Node 1 has finalized features epoch: 18, finalized features: [FinalizedFeatureKey(name='group.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='streams.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='transaction.version', maxVersionLevel=2, minVersionLevel=2), FinalizedFeatureKey(name='eligible.leader.replicas.version', maxVersionLevel=1, minVersionLevel=1), FinalizedFeatureKey(name='share.version', maxVersionLevel=2, minVersionLevel=2), FinalizedFeatureKey(name='metadata.version', maxVersionLevel=33, minVersionLevel=33)], supported features: [SupportedFeatureKey(name='group.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='kraft.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='metadata.version', minVersion=7, maxVersion=33), SupportedFeatureKey(name='share.version', minVersion=0, maxVersion=2), SupportedFeatureKey(name='streams.version', minVersion=0, maxVersion=1), SupportedFeatureKey(name='transaction.version', minVersion=0, maxVersion=2), SupportedFeatureKey(name='eligible.leader.replicas.version', minVersion=0, maxVersion=1)], API versions: (Produce(0): 0 to 13 [usable: 13], Fetch(1): 4 to 18 [usable: 18], ListOffsets(2): 1 to 11 [usable: 11], Metadata(3): 0 to 13 [usable: 13], OffsetCommit(8): 2 to 10 [usable: 10], OffsetFetch(9): 1 to 10 [usable: 10], FindCoordinator(10): 0 to 6 [usable: 6], JoinGroup(11): 0 to 9 [usable: 9], Heartbeat(12): 0 to 4 [usable: 4], LeaveGroup(13): 0 to 5 [usable: 5], SyncGroup(14): 0 to 5 [usable: 5], DescribeGroups(15): 0 to 6 [usable: 6], ListGroups(16): 0 to 5 [usable: 5], SaslHandshake(17): 0 to 1 [usable: 1], ApiVersions(18): 0 to 5 [usable: 5], CreateTopics(19): 2 to 7 [usable: 7], DeleteTopics(20): 1 to 6 [usable: 6], DeleteRecords(21): 0 to 2 [usable: 2], InitProducerId(22): 0 to 5 [usable: 5], OffsetForLeaderEpoch(23): 2 to 4 [usable: 4], AddPartitionsToTxn(24): 0 to 5 [usable: 5], AddOffsetsToTxn(25): 0 to 4 [usable: 4], EndTxn(26): 0 to 5 [usable: 5], WriteTxnMarkers(27): 1 to 2 [usable: 2], TxnOffsetCommit(28): 0 to 6 [usable: 6], DescribeAcls(29): 1 to 3 [usable: 3], CreateAcls(30): 1 to 3 [usable: 3], DeleteAcls(31): 1 to 3 [usable: 3], DescribeConfigs(32): 1 to 4 [usable: 4], AlterConfigs(33): 0 to 2 [usable: 2], AlterReplicaLogDirs(34): 1 to 2 [usable: 2], DescribeLogDirs(35): 1 to 5 [usable: 5], SaslAuthenticate(36): 0 to 2 [usable: 2], CreatePartitions(37): 0 to 3 [usable: 3], CreateDelegationToken(38): 1 to 3 [usable: 3], RenewDelegationToken(39): 1 to 2 [usable: 2], ExpireDelegationToken(40): 1 to 2 [usable: 2], DescribeDelegationToken(41): 1 to 3 [usable: 3], DeleteGroups(42): 0 to 3 [usable: 3], ElectLeaders(43): 0 to 2 [usable: 2], IncrementalAlterConfigs(44): 0 to 1 [usable: 1], AlterPartitionReassignments(45): 0 to 1 [usable: 1], ListPartitionReassignments(46): 0 [usable: 0], OffsetDelete(47): 0 [usable: 0], DescribeClientQuotas(48): 0 to 1 [usable: 1], AlterClientQuotas(49): 0 to 1 [usable: 1], DescribeUserScramCredentials(50): 0 [usable: 0], AlterUserScramCredentials(51): 0 [usable: 0], DescribeQuorum(55): 0 to 2 [usable: 2], UpdateFeatures(57): 0 to 2 [usable: 2], DescribeCluster(60): 0 to 2 [usable: 2], DescribeProducers(61): 0 [usable: 0], UnregisterBroker(64): 0 [usable: 0], DescribeTransactions(65): 0 [usable: 0], ListTransactions(66): 0 to 2 [usable: 2], ConsumerGroupHeartbeat(68): 0 to 1 [usable: 1], ConsumerGroupDescribe(69): 0 to 1 [usable: 1], GetTelemetrySubscriptions(71): UNSUPPORTED, PushTelemetry(72): UNSUPPORTED, ListConfigResources(74): 0 to 1 [usable: 1], DescribeTopicPartitions(75): 0 [usable: 0], ShareGroupHeartbeat(76): 1 [usable: 1], ShareGroupDescribe(77): 1 [usable: 1], ShareFetch(78): 1 to 2 [usable: 2], ShareAcknowledge(79): 1 to 2 [usable: 2], AddRaftVoter(80): 0 to 1 [usable: 1], RemoveRaftVoter(81): 0 [usable: 0], InitializeShareGroupState(83): 0 [usable: 0], ReadShareGroupState(84): 0 [usable: 0], WriteShareGroupState(85): 0 to 1 [usable: 1], DeleteShareGroupState(86): 0 [usable: 0], ReadShareGroupStateSummary(87): 0 to 1 [usable: 1], StreamsGroupHeartbeat(88): 0 to 1 [usable: 1], StreamsGroupDescribe(89): 0 to 1 [usable: 1], DescribeShareGroupOffsets(90): 0 to 1 [usable: 1], AlterShareGroupOffsets(91): 0 [usable: 0], DeleteShareGroupOffsets(92): 0 [usable: 0], StreamsGroupTopologyDescriptionUpdate(93): 0 [usable: 0], UnregisterController(94): 0 [usable: 0]).
+12:56:59.385 DEBUG Sender - [Producer clientId=first-call-demo] Sending transactional request InitProducerIdRequestData(transactionalId=null, transactionTimeoutMs=2147483647, producerId=-1, producerEpoch=-1, enable2Pc=false, keepPreparedTxn=false) to node localhost:19092 (id: 1 rack: null isFenced: false) with correlation ID 5
+12:56:59.385 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending INIT_PRODUCER_ID request with header RequestHeader(apiKey=INIT_PRODUCER_ID, apiVersion=5, clientId=first-call-demo, correlationId=5, headerVersion=2) and timeout 30000 to node 1: InitProducerIdRequestData(transactionalId=null, transactionTimeoutMs=2147483647, producerId=-1, producerEpoch=-1, enable2Pc=false, keepPreparedTxn=false)
+12:56:59.385 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending metadata request MetadataRequestData(topics=[MetadataRequestTopic(topicId=AAAAAAAAAAAAAAAAAAAAAA, name='first-call')], allowAutoTopicCreation=true, includeClusterAuthorizedOperations=false, includeTopicAuthorizedOperations=false) to node localhost:19092 (id: 1 rack: null isFenced: false)
+12:56:59.385 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending METADATA request with header RequestHeader(apiKey=METADATA, apiVersion=13, clientId=first-call-demo, correlationId=6, headerVersion=2) and timeout 30000 to node 1: MetadataRequestData(topics=[MetadataRequestTopic(topicId=AAAAAAAAAAAAAAAAAAAAAA, name='first-call')], allowAutoTopicCreation=true, includeClusterAuthorizedOperations=false, includeTopicAuthorizedOperations=false)
+12:56:59.389 DEBUG NetworkClient - [Producer clientId=first-call-demo] Received INIT_PRODUCER_ID response from node 1 for request with header RequestHeader(apiKey=INIT_PRODUCER_ID, apiVersion=5, clientId=first-call-demo, correlationId=5, headerVersion=2): InitProducerIdResponseData(throttleTimeMs=0, errorCode=0, producerId=0, producerEpoch=0, ongoingTxnProducerId=-1, ongoingTxnProducerEpoch=-1)
+12:56:59.394 DEBUG NetworkClient - [Producer clientId=first-call-demo] Received METADATA response from node 1 for request with header RequestHeader(apiKey=METADATA, apiVersion=13, clientId=first-call-demo, correlationId=6, headerVersion=2): MetadataResponseData(throttleTimeMs=0, brokers=[MetadataResponseBroker(nodeId=1, host='localhost', port=19092, rack=null)], clusterId='5L6g3nShT-eMCtK--X86sw', controllerId=1, topics=[MetadataResponseTopic(errorCode=0, name='first-call', topicId=6jk6Uu75RQSImbt01RbF3w, isInternal=false, partitions=[MetadataResponsePartition(errorCode=0, partitionIndex=0, leaderId=1, leaderEpoch=0, replicaNodes=[1], isrNodes=[1], offlineReplicas=[])], topicAuthorizedOperations=-2147483648)], clusterAuthorizedOperations=-2147483648, errorCode=0)
+12:56:59.394 DEBUG Metadata - [Producer clientId=first-call-demo] Setting the last seen epoch of partition first-call-0 to 0 since the last known epoch was undefined.
+12:56:59.395 DEBUG Metadata - [Producer clientId=first-call-demo] Updated cluster metadata updateVersion 3 to MetadataSnapshot{clusterId='5L6g3nShT-eMCtK--X86sw', nodes={1=localhost:19092 (id: 1 rack: null isFenced: false)}, partitions=[PartitionMetadata(error=NONE, partition=first-call-0, leader=Optional[1], leaderEpoch=Optional[0], replicas=1, isr=1, offlineReplicas=)], controller=localhost:19092 (id: 1 rack: null isFenced: false)}
+12:56:59.408 DEBUG NetworkClient - [Producer clientId=first-call-demo] Sending PRODUCE request with header RequestHeader(apiKey=PRODUCE, apiVersion=13, clientId=first-call-demo, correlationId=7, headerVersion=2) and timeout 30000 to node 1: {acks=-1,timeout=30000,partitionSizes=[6jk6Uu75RQSImbt01RbF3w:first-call-0=82]}
+12:56:59.422 DEBUG NetworkClient - [Producer clientId=first-call-demo] Received PRODUCE response from node 1 for request with header RequestHeader(apiKey=PRODUCE, apiVersion=13, clientId=first-call-demo, correlationId=7, headerVersion=2): ProduceResponseData(responses=[TopicProduceResponse(name='', topicId=6jk6Uu75RQSImbt01RbF3w, partitionResponses=[PartitionProduceResponse(index=0, errorCode=0, baseOffset=0, logAppendTimeMs=-1, logStartOffset=0, recordErrors=[], errorMessage=null, currentLeader=LeaderIdAndEpoch(leaderId=-1, leaderEpoch=-1))])], throttleTimeMs=0, nodeEndpoints=[])
+ACK topic=first-call partition=0 offset=0 after 290 ms
+12:56:59.424 DEBUG Sender - [Producer clientId=first-call-demo] Beginning shutdown of Kafka producer I/O thread, sending remaining records.
+12:56:59.427 DEBUG Sender - [Producer clientId=first-call-demo] Shutdown of Kafka producer I/O thread has completed.
+
+[1m[36m=== Wire tap output ===[0m
+WireTap listening on :19092, forwarding to localhost:9093
+
+==== connection 1 opened from port 57434 (TCP connect is the only thing before the first frame) ====
+
+#1  CLIENT -> BROKER  ApiVersions v99  (header v2, 50 bytes on the wire, +79ms)
+    0000  00 00 00 2e                            message_size (INT32) = 46
+    0004  00 12                                  request_api_key (INT16) = 18
+    0006  00 63                                  request_api_version (INT16) = 99
+    0008  00 00 00 2a                            correlation_id (INT32) = 42
+    000c  00 0e 72 61 77 2d 62 79 74 65 73 2d .. client_id (NULLABLE_STRING) = "raw-bytes-demo"
+    001c  00                                     header tagged fields (TAGGED_FIELDS) = none
+    (version 99 is newer than this decoder knows, body shown raw)
+    001d  09 68 61 6e 64 6d 61 64 65 06 30 2e .. body (raw) = 21 bytes
+
+#2  BROKER -> CLIENT  ApiVersions v99 response  (header v0, 20 bytes on the wire, round trip 4749 us, +84ms)
+    0000  00 00 00 10                            message_size (INT32) = 16
+    0004  00 00 00 2a                            correlation_id (INT32) = 42
+    (broker answers in the v0 layout, the fallback for an unsupported version)
+    0008  00 23                                  error_code (INT16) = 35
+    000a  00 00 00 01                            api_keys (ARRAY) = 1 entries
+    000e  00 12                                  api_key (INT16) = 18
+    0010  00 00                                  min_version (INT16) = 0
+    0012  00 05                                  max_version (INT16) = 5
+    api_keys table (key, min, max):
+      ApiVersions                        key 18  min v0  max v5
+    (error_code 35 = UNSUPPORTED_VERSION)
+
+==== connection 1 closed: 2 frames, 50 bytes client->broker, 20 bytes broker->client ====
+
+==== connection 2 opened from port 57436 (TCP connect is the only thing before the first frame) ====
+
+#1  CLIENT -> BROKER  ApiVersions v5  (header v2, 50 bytes on the wire, +0ms)
+    0000  00 00 00 2e                            message_size (INT32) = 46
+    0004  00 12                                  request_api_key (INT16) = 18
+    0006  00 05                                  request_api_version (INT16) = 5
+    0008  00 00 00 2a                            correlation_id (INT32) = 42
+    000c  00 0e 72 61 77 2d 62 79 74 65 73 2d .. client_id (NULLABLE_STRING) = "raw-bytes-demo"
+    001c  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001d  09 68 61 6e 64 6d 61 64 65             client_software_name (COMPACT_STRING, len+1=9) = "handmade"
+    0026  06 30 2e 30 2e 31                      client_software_version (COMPACT_STRING, len+1=6) = "0.0.1"
+    002c  00                                     cluster_id (COMPACT_STRING, len+1=0) = null
+    002d  ff ff ff ff                            node_id (INT32) = -1
+    0031  00                                     body tagged fields (TAGGED_FIELDS) = none
+
+#2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 4096 us, +4ms)
+    0000  00 00 03 6c                            message_size (INT32) = 876
+    0004  00 00 00 2a                            correlation_id (INT32) = 42
+    0008  00 00                                  error_code (INT16) = 0
+    000a  4e                                     api_keys (COMPACT_ARRAY, len+1=78) = 77 entries
+    000b  00 00                                  api_key (INT16) = 0
+    000d  00 00                                  min_version (INT16) = 0
+    000f  00 0d                                  max_version (INT16) = 13
+    0011  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    0012  00 01                                  api_key (INT16) = 1
+    0014  00 04                                  min_version (INT16) = 4
+    0016  00 12                                  max_version (INT16) = 18
+    0018  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    (75 more api_keys entries not shown as hex, full table below)
+    0226  00 00 00 00                            throttle_time_ms (INT32) = 0
+    022a  03                                     body tagged fields (TAGGED_FIELDS) = 3 field(s)
+    022b  00 a4 01 08 0e 67 72 6f 75 70 2e 76 ..   tag 0 = 164 bytes
+    02d2  01 08 00 00 00 00 00 00 00 11            tag 1 = 8 bytes
+    02dc  02 91 01 07 0e 67 72 6f 75 70 2e 76 ..   tag 2 = 145 bytes
+    api_keys table (key, min, max):
+      Produce                            key 0   min v0  max v13
+      Fetch                              key 1   min v4  max v18
+      ListOffsets                        key 2   min v1  max v11
+      Metadata                           key 3   min v0  max v13
+      OffsetCommit                       key 8   min v2  max v10
+      OffsetFetch                        key 9   min v1  max v10
+      FindCoordinator                    key 10  min v0  max v6
+      JoinGroup                          key 11  min v0  max v9
+      Heartbeat                          key 12  min v0  max v4
+      LeaveGroup                         key 13  min v0  max v5
+      SyncGroup                          key 14  min v0  max v5
+      DescribeGroups                     key 15  min v0  max v6
+      ListGroups                         key 16  min v0  max v5
+      SaslHandshake                      key 17  min v0  max v1
+      ApiVersions                        key 18  min v0  max v5
+      CreateTopics                       key 19  min v2  max v7
+      DeleteTopics                       key 20  min v1  max v6
+      DeleteRecords                      key 21  min v0  max v2
+      InitProducerId                     key 22  min v0  max v5
+      OffsetForLeaderEpoch               key 23  min v2  max v4
+      AddPartitionsToTxn                 key 24  min v0  max v5
+      AddOffsetsToTxn                    key 25  min v0  max v4
+      EndTxn                             key 26  min v0  max v5
+      WriteTxnMarkers                    key 27  min v1  max v2
+      TxnOffsetCommit                    key 28  min v0  max v6
+      DescribeAcls                       key 29  min v1  max v3
+      CreateAcls                         key 30  min v1  max v3
+      DeleteAcls                         key 31  min v1  max v3
+      DescribeConfigs                    key 32  min v1  max v4
+      AlterConfigs                       key 33  min v0  max v2
+      AlterReplicaLogDirs                key 34  min v1  max v2
+      DescribeLogDirs                    key 35  min v1  max v5
+      SaslAuthenticate                   key 36  min v0  max v2
+      CreatePartitions                   key 37  min v0  max v3
+      CreateDelegationToken              key 38  min v1  max v3
+      RenewDelegationToken               key 39  min v1  max v2
+      ExpireDelegationToken              key 40  min v1  max v2
+      DescribeDelegationToken            key 41  min v1  max v3
+      DeleteGroups                       key 42  min v0  max v3
+      ElectLeaders                       key 43  min v0  max v2
+      IncrementalAlterConfigs            key 44  min v0  max v1
+      AlterPartitionReassignments        key 45  min v0  max v1
+      ListPartitionReassignments         key 46  min v0  max v0
+      OffsetDelete                       key 47  min v0  max v0
+      DescribeClientQuotas               key 48  min v0  max v1
+      AlterClientQuotas                  key 49  min v0  max v1
+      DescribeUserScramCredentials       key 50  min v0  max v0
+      AlterUserScramCredentials          key 51  min v0  max v0
+      DescribeQuorum                     key 55  min v0  max v2
+      UpdateFeatures                     key 57  min v0  max v2
+      DescribeCluster                    key 60  min v0  max v2
+      DescribeProducers                  key 61  min v0  max v0
+      UnregisterBroker                   key 64  min v0  max v0
+      DescribeTransactions               key 65  min v0  max v0
+      ListTransactions                   key 66  min v0  max v2
+      ConsumerGroupHeartbeat             key 68  min v0  max v1
+      ConsumerGroupDescribe              key 69  min v0  max v1
+      ListConfigResources                key 74  min v0  max v1
+      DescribeTopicPartitions            key 75  min v0  max v0
+      ShareGroupHeartbeat                key 76  min v1  max v1
+      ShareGroupDescribe                 key 77  min v1  max v1
+      ShareFetch                         key 78  min v1  max v2
+      ShareAcknowledge                   key 79  min v1  max v2
+      AddRaftVoter                       key 80  min v0  max v1
+      RemoveRaftVoter                    key 81  min v0  max v0
+      InitializeShareGroupState          key 83  min v0  max v0
+      ReadShareGroupState                key 84  min v0  max v0
+      WriteShareGroupState               key 85  min v0  max v1
+      DeleteShareGroupState              key 86  min v0  max v0
+      ReadShareGroupStateSummary         key 87  min v0  max v1
+      StreamsGroupHeartbeat              key 88  min v0  max v1
+      StreamsGroupDescribe               key 89  min v0  max v1
+      DescribeShareGroupOffsets          key 90  min v0  max v1
+      AlterShareGroupOffsets             key 91  min v0  max v0
+      DeleteShareGroupOffsets            key 92  min v0  max v0
+      StreamsGroupTopologyDescriptionUpdate key 93  min v0  max v0
+      UnregisterController               key 94  min v0  max v0
+
+==== connection 2 closed: 2 frames, 50 bytes client->broker, 880 bytes broker->client ====
+
+==== connection 3 opened from port 57440 (TCP connect is the only thing before the first frame) ====
+
+#1  CLIENT -> BROKER  ApiVersions v5  (header v2, 60 bytes on the wire, +16ms)
+    0000  00 00 00 38                            message_size (INT32) = 56
+    0004  00 12                                  request_api_key (INT16) = 18
+    0006  00 05                                  request_api_version (INT16) = 5
+    0008  00 00 00 00                            correlation_id (INT32) = 0
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  12 61 70 61 63 68 65 2d 6b 61 66 6b .. client_software_name (COMPACT_STRING, len+1=18) = "apache-kafka-java"
+    0030  06 34 2e 34 2e 30                      client_software_version (COMPACT_STRING, len+1=6) = "4.4.0"
+    0036  00                                     cluster_id (COMPACT_STRING, len+1=0) = null
+    0037  ff ff ff ff                            node_id (INT32) = -1
+    003b  00                                     body tagged fields (TAGGED_FIELDS) = none
+
+#2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 3460 us, +19ms)
+    0000  00 00 03 6c                            message_size (INT32) = 876
+    0004  00 00 00 00                            correlation_id (INT32) = 0
+    0008  00 00                                  error_code (INT16) = 0
+    000a  4e                                     api_keys (COMPACT_ARRAY, len+1=78) = 77 entries
+    000b  00 00                                  api_key (INT16) = 0
+    000d  00 00                                  min_version (INT16) = 0
+    000f  00 0d                                  max_version (INT16) = 13
+    0011  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    0012  00 01                                  api_key (INT16) = 1
+    0014  00 04                                  min_version (INT16) = 4
+    0016  00 12                                  max_version (INT16) = 18
+    0018  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    (75 more api_keys entries not shown as hex, full table below)
+    0226  00 00 00 00                            throttle_time_ms (INT32) = 0
+    022a  03                                     body tagged fields (TAGGED_FIELDS) = 3 field(s)
+    022b  00 a4 01 08 0e 67 72 6f 75 70 2e 76 ..   tag 0 = 164 bytes
+    02d2  01 08 00 00 00 00 00 00 00 12            tag 1 = 8 bytes
+    02dc  02 91 01 07 0e 67 72 6f 75 70 2e 76 ..   tag 2 = 145 bytes
+    (api_keys table identical to the earlier ApiVersions response on this tap)
+
+#3  CLIENT -> BROKER  Metadata v13  (header v2, 62 bytes on the wire, +43ms)
+    0000  00 00 00 3a                            message_size (INT32) = 58
+    0004  00 03                                  request_api_key (INT16) = 3
+    0006  00 0d                                  request_api_version (INT16) = 13
+    0008  00 00 00 01                            correlation_id (INT32) = 1
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  02                                     topics (COMPACT_ARRAY, len+1=2) = 1 entries
+    001f  00 00 00 00 00 00 00 00 00 00 00 00 .. topic_id (UUID) = 00000000-0000-0000-0000-000000000000
+    002f  0b 66 69 72 73 74 2d 63 61 6c 6c       name (COMPACT_STRING, len+1=11) = "first-call"
+    003a  00                                     topic tagged fields (TAGGED_FIELDS) = none
+    003b  01 00 00                               body (raw) = 3 bytes
+
+#4  CLIENT -> BROKER  InitProducerId v5  (header v2, 46 bytes on the wire, +45ms)
+    0000  00 00 00 2a                            message_size (INT32) = 42
+    0004  00 16                                  request_api_key (INT16) = 22
+    0006  00 05                                  request_api_version (INT16) = 5
+    0008  00 00 00 02                            correlation_id (INT32) = 2
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  00 7f ff ff ff ff ff ff ff ff ff ff .. body (raw) = 16 bytes
+
+#5  BROKER -> CLIENT  Metadata v13 response  (header v1, 101 bytes on the wire, round trip 14132 us, +58ms)
+    0000  00 00 00 61                            message_size (INT32) = 97
+    0004  00 00 00 01                            correlation_id (INT32) = 1
+    0008  00                                     header tagged fields (TAGGED_FIELDS) = none
+    0009  00 00 00 00                            throttle_time_ms (INT32) = 0
+    000d  02                                     brokers (COMPACT_ARRAY, len+1=2) = 1 entries
+    000e  00 00 00 01                            node_id (INT32) = 1
+    0012  0a 6c 6f 63 61 6c 68 6f 73 74          host (COMPACT_STRING, len+1=10) = "localhost"
+    001c  00 00 4a 94                            port (INT32) = 19092
+    0020  00                                     rack (COMPACT_STRING, len+1=0) = null
+    0021  00                                     broker tagged fields (TAGGED_FIELDS) = none
+    0022  17 35 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "5L6g3nShT-eMCtK--X86sw"
+    0039  00 00 00 01                            controller_id (INT32) = 1
+    003d  02 00 03 0b 66 69 72 73 74 2d 63 61 .. body (raw) = 40 bytes
+
+#6  BROKER -> CLIENT  InitProducerId v5 response  (header v1, 26 bytes on the wire, round trip 15711 us, +60ms)
+    0000  00 00 00 16                            message_size (INT32) = 22
+    0004  00 00 00 02                            correlation_id (INT32) = 2
+    0008  00                                     header tagged fields (TAGGED_FIELDS) = none
+    0009  00 00 00 00 00 0e ff ff ff ff ff ff .. body (raw) = 17 bytes
+
+==== connection 4 opened from port 57442 (TCP connect is the only thing before the first frame) ====
+
+#1  CLIENT -> BROKER  ApiVersions v5  (header v2, 82 bytes on the wire, +0ms)
+    0000  00 00 00 4e                            message_size (INT32) = 78
+    0004  00 12                                  request_api_key (INT16) = 18
+    0006  00 05                                  request_api_version (INT16) = 5
+    0008  00 00 00 04                            correlation_id (INT32) = 4
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  12 61 70 61 63 68 65 2d 6b 61 66 6b .. client_software_name (COMPACT_STRING, len+1=18) = "apache-kafka-java"
+    0030  06 34 2e 34 2e 30                      client_software_version (COMPACT_STRING, len+1=6) = "4.4.0"
+    0036  17 35 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "5L6g3nShT-eMCtK--X86sw"
+    004d  00 00 00 01                            node_id (INT32) = 1
+    0051  00                                     body tagged fields (TAGGED_FIELDS) = none
+
+#2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 1524 us, +1ms)
+    0000  00 00 03 6c                            message_size (INT32) = 876
+    0004  00 00 00 04                            correlation_id (INT32) = 4
+    0008  00 00                                  error_code (INT16) = 0
+    000a  4e                                     api_keys (COMPACT_ARRAY, len+1=78) = 77 entries
+    000b  00 00                                  api_key (INT16) = 0
+    000d  00 00                                  min_version (INT16) = 0
+    000f  00 0d                                  max_version (INT16) = 13
+    0011  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    0012  00 01                                  api_key (INT16) = 1
+    0014  00 04                                  min_version (INT16) = 4
+    0016  00 12                                  max_version (INT16) = 18
+    0018  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    (75 more api_keys entries not shown as hex, full table below)
+    0226  00 00 00 00                            throttle_time_ms (INT32) = 0
+    022a  03                                     body tagged fields (TAGGED_FIELDS) = 3 field(s)
+    022b  00 a4 01 08 0e 67 72 6f 75 70 2e 76 ..   tag 0 = 164 bytes
+    02d2  01 08 00 00 00 00 00 00 00 12            tag 1 = 8 bytes
+    02dc  02 91 01 07 0e 67 72 6f 75 70 2e 76 ..   tag 2 = 145 bytes
+    (api_keys table identical to the earlier ApiVersions response on this tap)
+
+#3  CLIENT -> BROKER  InitProducerId v5  (header v2, 46 bytes on the wire, +108ms)
+    0000  00 00 00 2a                            message_size (INT32) = 42
+    0004  00 16                                  request_api_key (INT16) = 22
+    0006  00 05                                  request_api_version (INT16) = 5
+    0008  00 00 00 05                            correlation_id (INT32) = 5
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  00 7f ff ff ff ff ff ff ff ff ff ff .. body (raw) = 16 bytes
+
+#4  CLIENT -> BROKER  Metadata v13  (header v2, 62 bytes on the wire, +111ms)
+    0000  00 00 00 3a                            message_size (INT32) = 58
+    0004  00 03                                  request_api_key (INT16) = 3
+    0006  00 0d                                  request_api_version (INT16) = 13
+    0008  00 00 00 06                            correlation_id (INT32) = 6
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  02                                     topics (COMPACT_ARRAY, len+1=2) = 1 entries
+    001f  00 00 00 00 00 00 00 00 00 00 00 00 .. topic_id (UUID) = 00000000-0000-0000-0000-000000000000
+    002f  0b 66 69 72 73 74 2d 63 61 6c 6c       name (COMPACT_STRING, len+1=11) = "first-call"
+    003a  00                                     topic tagged fields (TAGGED_FIELDS) = none
+    003b  01 00 00                               body (raw) = 3 bytes
+
+#5  BROKER -> CLIENT  InitProducerId v5 response  (header v1, 26 bytes on the wire, round trip 3417 us, +112ms)
+    0000  00 00 00 16                            message_size (INT32) = 22
+    0004  00 00 00 05                            correlation_id (INT32) = 5
+    0008  00                                     header tagged fields (TAGGED_FIELDS) = none
+    0009  00 00 00 00 00 00 00 00 00 00 00 00 .. body (raw) = 17 bytes
+
+#6  BROKER -> CLIENT  Metadata v13 response  (header v1, 127 bytes on the wire, round trip 2575 us, +113ms)
+    0000  00 00 00 7b                            message_size (INT32) = 123
+    0004  00 00 00 06                            correlation_id (INT32) = 6
+    0008  00                                     header tagged fields (TAGGED_FIELDS) = none
+    0009  00 00 00 00                            throttle_time_ms (INT32) = 0
+    000d  02                                     brokers (COMPACT_ARRAY, len+1=2) = 1 entries
+    000e  00 00 00 01                            node_id (INT32) = 1
+    0012  0a 6c 6f 63 61 6c 68 6f 73 74          host (COMPACT_STRING, len+1=10) = "localhost"
+    001c  00 00 4a 94                            port (INT32) = 19092
+    0020  00                                     rack (COMPACT_STRING, len+1=0) = null
+    0021  00                                     broker tagged fields (TAGGED_FIELDS) = none
+    0022  17 35 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "5L6g3nShT-eMCtK--X86sw"
+    0039  00 00 00 01                            controller_id (INT32) = 1
+    003d  02 00 00 0b 66 69 72 73 74 2d 63 61 .. body (raw) = 66 bytes
+
+#7  CLIENT -> BROKER  Produce v13  (header v2, 145 bytes on the wire, +131ms)
+    0000  00 00 00 8d                            message_size (INT32) = 141
+    0004  00 00                                  request_api_key (INT16) = 0
+    0006  00 0d                                  request_api_version (INT16) = 13
+    0008  00 00 00 07                            correlation_id (INT32) = 7
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  00 ff ff 00 00 75 30 02 ea 39 3a 52 .. body (raw) = 115 bytes
+
+#8  BROKER -> CLIENT  Produce v13 response  (header v1, 66 bytes on the wire, round trip 11266 us, +142ms)
+    0000  00 00 00 3e                            message_size (INT32) = 62
+    0004  00 00 00 07                            correlation_id (INT32) = 7
+    0008  00                                     header tagged fields (TAGGED_FIELDS) = none
+    0009  02 ea 39 3a 52 ee f9 45 04 88 99 bb .. body (raw) = 57 bytes
+
+==== connection 4 closed: 8 frames, 335 bytes client->broker, 1099 bytes broker->client ====
+
+==== connection 3 closed: 6 frames, 168 bytes client->broker, 1007 bytes broker->client ====
