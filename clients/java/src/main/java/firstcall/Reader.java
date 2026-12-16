@@ -50,6 +50,25 @@ final class Reader {
         return v;
     }
 
+    long int64(String label) {
+        int s = pos;
+        long v = 0;
+        for (int i = 0; i < 8; i++) v = (v << 8) | (b[pos++] & 0xff);
+        emit(label + " (INT64)", s, String.valueOf(v));
+        return v;
+    }
+
+    /** INT16 error code shown with its name from the client library. */
+    int errorCode(String label) {
+        int s = pos;
+        int v = (short) (((b[pos] & 0xff) << 8) | (b[pos + 1] & 0xff));
+        pos += 2;
+        String name;
+        try { name = org.apache.kafka.common.protocol.Errors.forCode((short) v).name(); } catch (Exception e) { name = "?"; }
+        emit(label + " (INT16)", s, v + " = " + name);
+        return v;
+    }
+
     boolean bool(String label) {
         int s = pos;
         boolean v = b[pos++] != 0;
@@ -141,6 +160,25 @@ final class Reader {
             pos += size;
             emit("  tag " + tag, ts, size + " bytes");
         }
+    }
+
+    /** COMPACT_BYTES: length stored as N + 1; the payload is skipped and shown as a size. */
+    int compactBytes(String label) {
+        int s = pos;
+        int n = uvarintRaw() - 1;
+        if (n > 0) pos += n;
+        emit(label + " (COMPACT_BYTES)", s, n < 0 ? "null" : n + " bytes");
+        return n;
+    }
+
+    /** COMPACT_ARRAY of INT32, printed on one line. */
+    int[] compactInt32Array(String label) {
+        int s = pos;
+        int n = uvarintRaw() - 1;
+        int[] v = new int[Math.max(n, 0)];
+        for (int i = 0; i < v.length; i++) v[i] = int32raw();
+        emit(label + " (COMPACT_ARRAY of INT32)", s, java.util.Arrays.toString(v));
+        return v;
     }
 
     void note(String text) {

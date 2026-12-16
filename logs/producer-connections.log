@@ -1,0 +1,4 @@
+==== connection 3 to broker-1 closed: 6 frames, 168 bytes client->broker, 1173 bytes broker->client ====
+==== connection 4 to broker-1 closed: 6 frames, 276 bytes client->broker, 972 bytes broker->client ====
+==== connection 5 to broker-2 closed: 4 frames, 230 bytes client->broker, 946 bytes broker->client ====
+==== connection 6 to broker-3 closed: 4 frames, 230 bytes client->broker, 946 bytes broker->client ====

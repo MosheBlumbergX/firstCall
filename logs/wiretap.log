@@ -1,8 +1,10 @@
-WireTap listening on :19092, forwarding to localhost:9093
+WireTap :19092 -> localhost:9093 (broker-1)
+WireTap :19093 -> localhost:9094 (broker-2)
+WireTap :19094 -> localhost:9095 (broker-3)
 
-==== connection 1 opened from port 57434 (TCP connect is the only thing before the first frame) ====
+==== connection 1 opened to broker-1 via tap :19092 (client port 59925) ====
 
-#1  CLIENT -> BROKER  ApiVersions v99  (header v2, 50 bytes on the wire, +79ms)
+[conn 1, broker-1] #1  CLIENT -> BROKER  ApiVersions v99  (header v2, 50 bytes on the wire, +81ms)
     0000  00 00 00 2e                            message_size (INT32) = 46
     0004  00 12                                  request_api_key (INT16) = 18
     0006  00 63                                  request_api_version (INT16) = 99
@@ -12,11 +14,11 @@ WireTap listening on :19092, forwarding to localhost:9093
     (version 99 is newer than this decoder knows, body shown raw)
     001d  09 68 61 6e 64 6d 61 64 65 06 30 2e .. body (raw) = 21 bytes
 
-#2  BROKER -> CLIENT  ApiVersions v99 response  (header v0, 20 bytes on the wire, round trip 4749 us, +84ms)
+[conn 1, broker-1] #2  BROKER -> CLIENT  ApiVersions v99 response  (header v0, 20 bytes on the wire, round trip 1806 us, +83ms)
     0000  00 00 00 10                            message_size (INT32) = 16
     0004  00 00 00 2a                            correlation_id (INT32) = 42
     (broker answers in the v0 layout, the fallback for an unsupported version)
-    0008  00 23                                  error_code (INT16) = 35
+    0008  00 23                                  error_code (INT16) = 35 = UNSUPPORTED_VERSION
     000a  00 00 00 01                            api_keys (ARRAY) = 1 entries
     000e  00 12                                  api_key (INT16) = 18
     0010  00 00                                  min_version (INT16) = 0
@@ -25,11 +27,11 @@ WireTap listening on :19092, forwarding to localhost:9093
       ApiVersions                        key 18  min v0  max v5
     (error_code 35 = UNSUPPORTED_VERSION)
 
-==== connection 1 closed: 2 frames, 50 bytes client->broker, 20 bytes broker->client ====
+==== connection 1 to broker-1 closed: 2 frames, 50 bytes client->broker, 20 bytes broker->client ====
 
-==== connection 2 opened from port 57436 (TCP connect is the only thing before the first frame) ====
+==== connection 2 opened to broker-1 via tap :19092 (client port 59927) ====
 
-#1  CLIENT -> BROKER  ApiVersions v5  (header v2, 50 bytes on the wire, +0ms)
+[conn 2, broker-1] #1  CLIENT -> BROKER  ApiVersions v5  (header v2, 50 bytes on the wire, +0ms)
     0000  00 00 00 2e                            message_size (INT32) = 46
     0004  00 12                                  request_api_key (INT16) = 18
     0006  00 05                                  request_api_version (INT16) = 5
@@ -42,10 +44,10 @@ WireTap listening on :19092, forwarding to localhost:9093
     002d  ff ff ff ff                            node_id (INT32) = -1
     0031  00                                     body tagged fields (TAGGED_FIELDS) = none
 
-#2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 4096 us, +4ms)
+[conn 2, broker-1] #2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 4337 us, +4ms)
     0000  00 00 03 6c                            message_size (INT32) = 876
     0004  00 00 00 2a                            correlation_id (INT32) = 42
-    0008  00 00                                  error_code (INT16) = 0
+    0008  00 00                                  error_code (INT16) = 0 = NONE
     000a  4e                                     api_keys (COMPACT_ARRAY, len+1=78) = 77 entries
     000b  00 00                                  api_key (INT16) = 0
     000d  00 00                                  min_version (INT16) = 0
@@ -59,7 +61,7 @@ WireTap listening on :19092, forwarding to localhost:9093
     0226  00 00 00 00                            throttle_time_ms (INT32) = 0
     022a  03                                     body tagged fields (TAGGED_FIELDS) = 3 field(s)
     022b  00 a4 01 08 0e 67 72 6f 75 70 2e 76 ..   tag 0 = 164 bytes
-    02d2  01 08 00 00 00 00 00 00 00 11            tag 1 = 8 bytes
+    02d2  01 08 00 00 00 00 00 00 00 1e            tag 1 = 8 bytes
     02dc  02 91 01 07 0e 67 72 6f 75 70 2e 76 ..   tag 2 = 145 bytes
     api_keys table (key, min, max):
       Produce                            key 0   min v0  max v13
@@ -140,11 +142,11 @@ WireTap listening on :19092, forwarding to localhost:9093
       StreamsGroupTopologyDescriptionUpdate key 93  min v0  max v0
       UnregisterController               key 94  min v0  max v0
 
-==== connection 2 closed: 2 frames, 50 bytes client->broker, 880 bytes broker->client ====
+==== connection 2 to broker-1 closed: 2 frames, 50 bytes client->broker, 880 bytes broker->client ====
 
-==== connection 3 opened from port 57440 (TCP connect is the only thing before the first frame) ====
+==== connection 3 opened to broker-1 via tap :19092 (client port 59930) ====
 
-#1  CLIENT -> BROKER  ApiVersions v5  (header v2, 60 bytes on the wire, +16ms)
+[conn 3, broker-1] #1  CLIENT -> BROKER  ApiVersions v5  (header v2, 60 bytes on the wire, +14ms)
     0000  00 00 00 38                            message_size (INT32) = 56
     0004  00 12                                  request_api_key (INT16) = 18
     0006  00 05                                  request_api_version (INT16) = 5
@@ -157,10 +159,10 @@ WireTap listening on :19092, forwarding to localhost:9093
     0037  ff ff ff ff                            node_id (INT32) = -1
     003b  00                                     body tagged fields (TAGGED_FIELDS) = none
 
-#2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 3460 us, +19ms)
+[conn 3, broker-1] #2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 1491 us, +16ms)
     0000  00 00 03 6c                            message_size (INT32) = 876
     0004  00 00 00 00                            correlation_id (INT32) = 0
-    0008  00 00                                  error_code (INT16) = 0
+    0008  00 00                                  error_code (INT16) = 0 = NONE
     000a  4e                                     api_keys (COMPACT_ARRAY, len+1=78) = 77 entries
     000b  00 00                                  api_key (INT16) = 0
     000d  00 00                                  min_version (INT16) = 0
@@ -174,11 +176,11 @@ WireTap listening on :19092, forwarding to localhost:9093
     0226  00 00 00 00                            throttle_time_ms (INT32) = 0
     022a  03                                     body tagged fields (TAGGED_FIELDS) = 3 field(s)
     022b  00 a4 01 08 0e 67 72 6f 75 70 2e 76 ..   tag 0 = 164 bytes
-    02d2  01 08 00 00 00 00 00 00 00 12            tag 1 = 8 bytes
+    02d2  01 08 00 00 00 00 00 00 00 1f            tag 1 = 8 bytes
     02dc  02 91 01 07 0e 67 72 6f 75 70 2e 76 ..   tag 2 = 145 bytes
     (api_keys table identical to the earlier ApiVersions response on this tap)
 
-#3  CLIENT -> BROKER  Metadata v13  (header v2, 62 bytes on the wire, +43ms)
+[conn 3, broker-1] #3  CLIENT -> BROKER  Metadata v13  (header v2, 62 bytes on the wire, +41ms)
     0000  00 00 00 3a                            message_size (INT32) = 58
     0004  00 03                                  request_api_key (INT16) = 3
     0006  00 0d                                  request_api_version (INT16) = 13
@@ -191,39 +193,89 @@ WireTap listening on :19092, forwarding to localhost:9093
     003a  00                                     topic tagged fields (TAGGED_FIELDS) = none
     003b  01 00 00                               body (raw) = 3 bytes
 
-#4  CLIENT -> BROKER  InitProducerId v5  (header v2, 46 bytes on the wire, +45ms)
+[conn 3, broker-1] #4  CLIENT -> BROKER  InitProducerId v5  (header v2, 46 bytes on the wire, +43ms)
     0000  00 00 00 2a                            message_size (INT32) = 42
     0004  00 16                                  request_api_key (INT16) = 22
     0006  00 05                                  request_api_version (INT16) = 5
     0008  00 00 00 02                            correlation_id (INT32) = 2
     000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
     001d  00                                     header tagged fields (TAGGED_FIELDS) = none
-    001e  00 7f ff ff ff ff ff ff ff ff ff ff .. body (raw) = 16 bytes
+    001e  00                                     transactional_id (COMPACT_STRING, len+1=0) = null
+    001f  7f ff ff ff                            transaction_timeout_ms (INT32) = 2147483647
+    0023  ff ff ff ff ff ff ff ff                producer_id (INT64) = -1
+    002b  ff ff                                  producer_epoch (INT16) = -1
+    002d  00                                     body tagged fields (TAGGED_FIELDS) = none
 
-#5  BROKER -> CLIENT  Metadata v13 response  (header v1, 101 bytes on the wire, round trip 14132 us, +58ms)
-    0000  00 00 00 61                            message_size (INT32) = 97
+[conn 3, broker-1] #5  BROKER -> CLIENT  Metadata v13 response  (header v1, 267 bytes on the wire, round trip 3120 us, +44ms)
+    0000  00 00 01 07                            message_size (INT32) = 263
     0004  00 00 00 01                            correlation_id (INT32) = 1
     0008  00                                     header tagged fields (TAGGED_FIELDS) = none
     0009  00 00 00 00                            throttle_time_ms (INT32) = 0
-    000d  02                                     brokers (COMPACT_ARRAY, len+1=2) = 1 entries
+    000d  04                                     brokers (COMPACT_ARRAY, len+1=4) = 3 entries
     000e  00 00 00 01                            node_id (INT32) = 1
     0012  0a 6c 6f 63 61 6c 68 6f 73 74          host (COMPACT_STRING, len+1=10) = "localhost"
     001c  00 00 4a 94                            port (INT32) = 19092
     0020  00                                     rack (COMPACT_STRING, len+1=0) = null
     0021  00                                     broker tagged fields (TAGGED_FIELDS) = none
-    0022  17 35 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "5L6g3nShT-eMCtK--X86sw"
-    0039  00 00 00 01                            controller_id (INT32) = 1
-    003d  02 00 03 0b 66 69 72 73 74 2d 63 61 .. body (raw) = 40 bytes
+    0022  00 00 00 02                            node_id (INT32) = 2
+    0026  0a 6c 6f 63 61 6c 68 6f 73 74          host (COMPACT_STRING, len+1=10) = "localhost"
+    0030  00 00 4a 95                            port (INT32) = 19093
+    0034  00                                     rack (COMPACT_STRING, len+1=0) = null
+    0035  00                                     broker tagged fields (TAGGED_FIELDS) = none
+    0036  00 00 00 03                            node_id (INT32) = 3
+    003a  0a 6c 6f 63 61 6c 68 6f 73 74          host (COMPACT_STRING, len+1=10) = "localhost"
+    0044  00 00 4a 96                            port (INT32) = 19094
+    0048  00                                     rack (COMPACT_STRING, len+1=0) = null
+    0049  00                                     broker tagged fields (TAGGED_FIELDS) = none
+    004a  17 34 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "4L6g3nShT-eMCtK--X86sw"
+    0061  00 00 00 02                            controller_id (INT32) = 2
+    0065  02                                     topics (COMPACT_ARRAY, len+1=2) = 1 entries
+    0066  00 00                                  error_code (INT16) = 0 = NONE
+    0068  0b 66 69 72 73 74 2d 63 61 6c 6c       name (COMPACT_STRING, len+1=11) = "first-call"
+    0073  3e 6e c3 41 71 ce 41 0a ad d5 1c a9 .. topic_id (UUID) = 3e6ec341-71ce-410a-add5-1ca9deb2f2e5
+    0083  00                                     is_internal (BOOLEAN) = false
+    0084  04                                     partitions (COMPACT_ARRAY, len+1=4) = 3 entries
+    0085  00 00                                  error_code (INT16) = 0 = NONE
+    0087  00 00 00 00                            partition_index (INT32) = 0
+    008b  00 00 00 02                            leader_id (INT32) = 2
+    008f  00 00 00 00                            leader_epoch (INT32) = 0
+    0093  04 00 00 00 02 00 00 00 03 00 00 00 .. replica_nodes (COMPACT_ARRAY of INT32) = [2, 3, 1]
+    00a0  04 00 00 00 02 00 00 00 03 00 00 00 .. isr_nodes (COMPACT_ARRAY of INT32) = [2, 3, 1]
+    00ad  01                                     offline_replicas (COMPACT_ARRAY of INT32) = []
+    00ae  00                                     partition tagged fields (TAGGED_FIELDS) = none
+    00af  00 00                                  error_code (INT16) = 0 = NONE
+    00b1  00 00 00 01                            partition_index (INT32) = 1
+    00b5  00 00 00 03                            leader_id (INT32) = 3
+    00b9  00 00 00 00                            leader_epoch (INT32) = 0
+    00bd  04 00 00 00 03 00 00 00 01 00 00 00 .. replica_nodes (COMPACT_ARRAY of INT32) = [3, 1, 2]
+    00ca  04 00 00 00 03 00 00 00 01 00 00 00 .. isr_nodes (COMPACT_ARRAY of INT32) = [3, 1, 2]
+    00d7  01                                     offline_replicas (COMPACT_ARRAY of INT32) = []
+    00d8  00                                     partition tagged fields (TAGGED_FIELDS) = none
+    00d9  00 00                                  error_code (INT16) = 0 = NONE
+    00db  00 00 00 02                            partition_index (INT32) = 2
+    00df  00 00 00 01                            leader_id (INT32) = 1
+    00e3  00 00 00 00                            leader_epoch (INT32) = 0
+    00e7  04 00 00 00 01 00 00 00 02 00 00 00 .. replica_nodes (COMPACT_ARRAY of INT32) = [1, 2, 3]
+    00f4  04 00 00 00 01 00 00 00 02 00 00 00 .. isr_nodes (COMPACT_ARRAY of INT32) = [1, 2, 3]
+    0101  01                                     offline_replicas (COMPACT_ARRAY of INT32) = []
+    0102  00                                     partition tagged fields (TAGGED_FIELDS) = none
+    0103  80 00 00 00                            topic_authorized_operations (INT32) = -2147483648
+    0107  00                                     topic tagged fields (TAGGED_FIELDS) = none
+    0108  00 00 00                               body (raw) = 3 bytes
 
-#6  BROKER -> CLIENT  InitProducerId v5 response  (header v1, 26 bytes on the wire, round trip 15711 us, +60ms)
+[conn 3, broker-1] #6  BROKER -> CLIENT  InitProducerId v5 response  (header v1, 26 bytes on the wire, round trip 2950 us, +46ms)
     0000  00 00 00 16                            message_size (INT32) = 22
     0004  00 00 00 02                            correlation_id (INT32) = 2
     0008  00                                     header tagged fields (TAGGED_FIELDS) = none
-    0009  00 00 00 00 00 0e ff ff ff ff ff ff .. body (raw) = 17 bytes
+    0009  00 00 00 00                            throttle_time_ms (INT32) = 0
+    000d  00 0e                                  error_code (INT16) = 14 = COORDINATOR_LOAD_IN_PROGRESS
+    000f  ff ff ff ff ff ff ff ff                producer_id (INT64) = -1
+    0017  ff ff                                  producer_epoch (INT16) = -1
+    0019  00                                     body tagged fields (TAGGED_FIELDS) = none
 
-==== connection 4 opened from port 57442 (TCP connect is the only thing before the first frame) ====
+==== connection 4 opened to broker-1 via tap :19092 (client port 59932) ====
 
-#1  CLIENT -> BROKER  ApiVersions v5  (header v2, 82 bytes on the wire, +0ms)
+[conn 4, broker-1] #1  CLIENT -> BROKER  ApiVersions v5  (header v2, 82 bytes on the wire, +0ms)
     0000  00 00 00 4e                            message_size (INT32) = 78
     0004  00 12                                  request_api_key (INT16) = 18
     0006  00 05                                  request_api_version (INT16) = 5
@@ -232,14 +284,14 @@ WireTap listening on :19092, forwarding to localhost:9093
     001d  00                                     header tagged fields (TAGGED_FIELDS) = none
     001e  12 61 70 61 63 68 65 2d 6b 61 66 6b .. client_software_name (COMPACT_STRING, len+1=18) = "apache-kafka-java"
     0030  06 34 2e 34 2e 30                      client_software_version (COMPACT_STRING, len+1=6) = "4.4.0"
-    0036  17 35 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "5L6g3nShT-eMCtK--X86sw"
+    0036  17 34 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "4L6g3nShT-eMCtK--X86sw"
     004d  00 00 00 01                            node_id (INT32) = 1
     0051  00                                     body tagged fields (TAGGED_FIELDS) = none
 
-#2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 1524 us, +1ms)
+[conn 4, broker-1] #2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 1152 us, +1ms)
     0000  00 00 03 6c                            message_size (INT32) = 876
     0004  00 00 00 04                            correlation_id (INT32) = 4
-    0008  00 00                                  error_code (INT16) = 0
+    0008  00 00                                  error_code (INT16) = 0 = NONE
     000a  4e                                     api_keys (COMPACT_ARRAY, len+1=78) = 77 entries
     000b  00 00                                  api_key (INT16) = 0
     000d  00 00                                  min_version (INT16) = 0
@@ -253,68 +305,184 @@ WireTap listening on :19092, forwarding to localhost:9093
     0226  00 00 00 00                            throttle_time_ms (INT32) = 0
     022a  03                                     body tagged fields (TAGGED_FIELDS) = 3 field(s)
     022b  00 a4 01 08 0e 67 72 6f 75 70 2e 76 ..   tag 0 = 164 bytes
-    02d2  01 08 00 00 00 00 00 00 00 12            tag 1 = 8 bytes
+    02d2  01 08 00 00 00 00 00 00 00 1f            tag 1 = 8 bytes
     02dc  02 91 01 07 0e 67 72 6f 75 70 2e 76 ..   tag 2 = 145 bytes
     (api_keys table identical to the earlier ApiVersions response on this tap)
 
-#3  CLIENT -> BROKER  InitProducerId v5  (header v2, 46 bytes on the wire, +108ms)
+[conn 4, broker-1] #3  CLIENT -> BROKER  InitProducerId v5  (header v2, 46 bytes on the wire, +107ms)
     0000  00 00 00 2a                            message_size (INT32) = 42
     0004  00 16                                  request_api_key (INT16) = 22
     0006  00 05                                  request_api_version (INT16) = 5
     0008  00 00 00 05                            correlation_id (INT32) = 5
     000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
     001d  00                                     header tagged fields (TAGGED_FIELDS) = none
-    001e  00 7f ff ff ff ff ff ff ff ff ff ff .. body (raw) = 16 bytes
+    001e  00                                     transactional_id (COMPACT_STRING, len+1=0) = null
+    001f  7f ff ff ff                            transaction_timeout_ms (INT32) = 2147483647
+    0023  ff ff ff ff ff ff ff ff                producer_id (INT64) = -1
+    002b  ff ff                                  producer_epoch (INT16) = -1
+    002d  00                                     body tagged fields (TAGGED_FIELDS) = none
 
-#4  CLIENT -> BROKER  Metadata v13  (header v2, 62 bytes on the wire, +111ms)
-    0000  00 00 00 3a                            message_size (INT32) = 58
-    0004  00 03                                  request_api_key (INT16) = 3
-    0006  00 0d                                  request_api_version (INT16) = 13
-    0008  00 00 00 06                            correlation_id (INT32) = 6
-    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
-    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
-    001e  02                                     topics (COMPACT_ARRAY, len+1=2) = 1 entries
-    001f  00 00 00 00 00 00 00 00 00 00 00 00 .. topic_id (UUID) = 00000000-0000-0000-0000-000000000000
-    002f  0b 66 69 72 73 74 2d 63 61 6c 6c       name (COMPACT_STRING, len+1=11) = "first-call"
-    003a  00                                     topic tagged fields (TAGGED_FIELDS) = none
-    003b  01 00 00                               body (raw) = 3 bytes
-
-#5  BROKER -> CLIENT  InitProducerId v5 response  (header v1, 26 bytes on the wire, round trip 3417 us, +112ms)
+[conn 4, broker-1] #4  BROKER -> CLIENT  InitProducerId v5 response  (header v1, 26 bytes on the wire, round trip 858 us, +108ms)
     0000  00 00 00 16                            message_size (INT32) = 22
     0004  00 00 00 05                            correlation_id (INT32) = 5
     0008  00                                     header tagged fields (TAGGED_FIELDS) = none
-    0009  00 00 00 00 00 00 00 00 00 00 00 00 .. body (raw) = 17 bytes
-
-#6  BROKER -> CLIENT  Metadata v13 response  (header v1, 127 bytes on the wire, round trip 2575 us, +113ms)
-    0000  00 00 00 7b                            message_size (INT32) = 123
-    0004  00 00 00 06                            correlation_id (INT32) = 6
-    0008  00                                     header tagged fields (TAGGED_FIELDS) = none
     0009  00 00 00 00                            throttle_time_ms (INT32) = 0
-    000d  02                                     brokers (COMPACT_ARRAY, len+1=2) = 1 entries
-    000e  00 00 00 01                            node_id (INT32) = 1
-    0012  0a 6c 6f 63 61 6c 68 6f 73 74          host (COMPACT_STRING, len+1=10) = "localhost"
-    001c  00 00 4a 94                            port (INT32) = 19092
-    0020  00                                     rack (COMPACT_STRING, len+1=0) = null
-    0021  00                                     broker tagged fields (TAGGED_FIELDS) = none
-    0022  17 35 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "5L6g3nShT-eMCtK--X86sw"
-    0039  00 00 00 01                            controller_id (INT32) = 1
-    003d  02 00 00 0b 66 69 72 73 74 2d 63 61 .. body (raw) = 66 bytes
+    000d  00 00                                  error_code (INT16) = 0 = NONE
+    000f  00 00 00 00 00 00 00 00                producer_id (INT64) = 0
+    0017  00 00                                  producer_epoch (INT16) = 0
+    0019  00                                     body tagged fields (TAGGED_FIELDS) = none
 
-#7  CLIENT -> BROKER  Produce v13  (header v2, 145 bytes on the wire, +131ms)
-    0000  00 00 00 8d                            message_size (INT32) = 141
+==== connection 5 opened to broker-2 via tap :19093 (client port 59934) ====
+
+[conn 5, broker-2] #1  CLIENT -> BROKER  ApiVersions v5  (header v2, 82 bytes on the wire, +0ms)
+    0000  00 00 00 4e                            message_size (INT32) = 78
+    0004  00 12                                  request_api_key (INT16) = 18
+    0006  00 05                                  request_api_version (INT16) = 5
+    0008  00 00 00 06                            correlation_id (INT32) = 6
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  12 61 70 61 63 68 65 2d 6b 61 66 6b .. client_software_name (COMPACT_STRING, len+1=18) = "apache-kafka-java"
+    0030  06 34 2e 34 2e 30                      client_software_version (COMPACT_STRING, len+1=6) = "4.4.0"
+    0036  17 34 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "4L6g3nShT-eMCtK--X86sw"
+    004d  00 00 00 02                            node_id (INT32) = 2
+    0051  00                                     body tagged fields (TAGGED_FIELDS) = none
+
+[conn 5, broker-2] #2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 2360 us, +2ms)
+    0000  00 00 03 6c                            message_size (INT32) = 876
+    0004  00 00 00 06                            correlation_id (INT32) = 6
+    0008  00 00                                  error_code (INT16) = 0 = NONE
+    000a  4e                                     api_keys (COMPACT_ARRAY, len+1=78) = 77 entries
+    000b  00 00                                  api_key (INT16) = 0
+    000d  00 00                                  min_version (INT16) = 0
+    000f  00 0d                                  max_version (INT16) = 13
+    0011  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    0012  00 01                                  api_key (INT16) = 1
+    0014  00 04                                  min_version (INT16) = 4
+    0016  00 12                                  max_version (INT16) = 18
+    0018  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    (75 more api_keys entries not shown as hex, full table below)
+    0226  00 00 00 00                            throttle_time_ms (INT32) = 0
+    022a  03                                     body tagged fields (TAGGED_FIELDS) = 3 field(s)
+    022b  00 a4 01 08 0e 67 72 6f 75 70 2e 76 ..   tag 0 = 164 bytes
+    02d2  01 08 00 00 00 00 00 00 00 20            tag 1 = 8 bytes
+    02dc  02 91 01 07 0e 67 72 6f 75 70 2e 76 ..   tag 2 = 145 bytes
+    (api_keys table identical to the earlier ApiVersions response on this tap)
+
+[conn 5, broker-2] #3  CLIENT -> BROKER  Produce v13  (header v2, 148 bytes on the wire, +10ms)
+    0000  00 00 00 90                            message_size (INT32) = 144
     0004  00 00                                  request_api_key (INT16) = 0
     0006  00 0d                                  request_api_version (INT16) = 13
     0008  00 00 00 07                            correlation_id (INT32) = 7
     000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
     001d  00                                     header tagged fields (TAGGED_FIELDS) = none
-    001e  00 ff ff 00 00 75 30 02 ea 39 3a 52 .. body (raw) = 115 bytes
+    001e  00                                     transactional_id (COMPACT_STRING, len+1=0) = null
+    001f  ff ff                                  acks (INT16) = -1
+    0021  00 00 75 30                            timeout_ms (INT32) = 30000
+    0025  02                                     topic_data (COMPACT_ARRAY, len+1=2) = 1 entries
+    0026  3e 6e c3 41 71 ce 41 0a ad d5 1c a9 .. topic_id (UUID) = 3e6ec341-71ce-410a-add5-1ca9deb2f2e5
+    0036  02                                     partition_data (COMPACT_ARRAY, len+1=2) = 1 entries
+    0037  00 00 00 00                            partition_index (INT32) = 0
+    003b  56 00 00 00 00 00 00 00 00 00 00 00 .. records (COMPACT_BYTES) = 85 bytes
+    0091  00                                     partition tagged fields (TAGGED_FIELDS) = none
+    0092  00                                     topic tagged fields (TAGGED_FIELDS) = none
+    0093  00                                     body tagged fields (TAGGED_FIELDS) = none
 
-#8  BROKER -> CLIENT  Produce v13 response  (header v1, 66 bytes on the wire, round trip 11266 us, +142ms)
+[conn 5, broker-2] #4  BROKER -> CLIENT  Produce v13 response  (header v1, 66 bytes on the wire, round trip 18022 us, +28ms)
     0000  00 00 00 3e                            message_size (INT32) = 62
     0004  00 00 00 07                            correlation_id (INT32) = 7
     0008  00                                     header tagged fields (TAGGED_FIELDS) = none
-    0009  02 ea 39 3a 52 ee f9 45 04 88 99 bb .. body (raw) = 57 bytes
+    0009  02 3e 6e c3 41 71 ce 41 0a ad d5 1c .. body (raw) = 57 bytes
 
-==== connection 4 closed: 8 frames, 335 bytes client->broker, 1099 bytes broker->client ====
+==== connection 6 opened to broker-3 via tap :19094 (client port 59937) ====
 
-==== connection 3 closed: 6 frames, 168 bytes client->broker, 1007 bytes broker->client ====
+[conn 6, broker-3] #1  CLIENT -> BROKER  ApiVersions v5  (header v2, 82 bytes on the wire, +0ms)
+    0000  00 00 00 4e                            message_size (INT32) = 78
+    0004  00 12                                  request_api_key (INT16) = 18
+    0006  00 05                                  request_api_version (INT16) = 5
+    0008  00 00 00 08                            correlation_id (INT32) = 8
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  12 61 70 61 63 68 65 2d 6b 61 66 6b .. client_software_name (COMPACT_STRING, len+1=18) = "apache-kafka-java"
+    0030  06 34 2e 34 2e 30                      client_software_version (COMPACT_STRING, len+1=6) = "4.4.0"
+    0036  17 34 4c 36 67 33 6e 53 68 54 2d 65 .. cluster_id (COMPACT_STRING, len+1=23) = "4L6g3nShT-eMCtK--X86sw"
+    004d  00 00 00 03                            node_id (INT32) = 3
+    0051  00                                     body tagged fields (TAGGED_FIELDS) = none
+
+[conn 6, broker-3] #2  BROKER -> CLIENT  ApiVersions v5 response  (header v0, 880 bytes on the wire, round trip 1133 us, +1ms)
+    0000  00 00 03 6c                            message_size (INT32) = 876
+    0004  00 00 00 08                            correlation_id (INT32) = 8
+    0008  00 00                                  error_code (INT16) = 0 = NONE
+    000a  4e                                     api_keys (COMPACT_ARRAY, len+1=78) = 77 entries
+    000b  00 00                                  api_key (INT16) = 0
+    000d  00 00                                  min_version (INT16) = 0
+    000f  00 0d                                  max_version (INT16) = 13
+    0011  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    0012  00 01                                  api_key (INT16) = 1
+    0014  00 04                                  min_version (INT16) = 4
+    0016  00 12                                  max_version (INT16) = 18
+    0018  00                                     entry tagged fields (TAGGED_FIELDS) = none
+    (75 more api_keys entries not shown as hex, full table below)
+    0226  00 00 00 00                            throttle_time_ms (INT32) = 0
+    022a  03                                     body tagged fields (TAGGED_FIELDS) = 3 field(s)
+    022b  00 a4 01 08 0e 67 72 6f 75 70 2e 76 ..   tag 0 = 164 bytes
+    02d2  01 08 00 00 00 00 00 00 00 20            tag 1 = 8 bytes
+    02dc  02 91 01 07 0e 67 72 6f 75 70 2e 76 ..   tag 2 = 145 bytes
+    (api_keys table identical to the earlier ApiVersions response on this tap)
+
+[conn 6, broker-3] #3  CLIENT -> BROKER  Produce v13  (header v2, 148 bytes on the wire, +3ms)
+    0000  00 00 00 90                            message_size (INT32) = 144
+    0004  00 00                                  request_api_key (INT16) = 0
+    0006  00 0d                                  request_api_version (INT16) = 13
+    0008  00 00 00 09                            correlation_id (INT32) = 9
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  00                                     transactional_id (COMPACT_STRING, len+1=0) = null
+    001f  ff ff                                  acks (INT16) = -1
+    0021  00 00 75 30                            timeout_ms (INT32) = 30000
+    0025  02                                     topic_data (COMPACT_ARRAY, len+1=2) = 1 entries
+    0026  3e 6e c3 41 71 ce 41 0a ad d5 1c a9 .. topic_id (UUID) = 3e6ec341-71ce-410a-add5-1ca9deb2f2e5
+    0036  02                                     partition_data (COMPACT_ARRAY, len+1=2) = 1 entries
+    0037  00 00 00 01                            partition_index (INT32) = 1
+    003b  56 00 00 00 00 00 00 00 00 00 00 00 .. records (COMPACT_BYTES) = 85 bytes
+    0091  00                                     partition tagged fields (TAGGED_FIELDS) = none
+    0092  00                                     topic tagged fields (TAGGED_FIELDS) = none
+    0093  00                                     body tagged fields (TAGGED_FIELDS) = none
+
+[conn 6, broker-3] #4  BROKER -> CLIENT  Produce v13 response  (header v1, 66 bytes on the wire, round trip 12317 us, +15ms)
+    0000  00 00 00 3e                            message_size (INT32) = 62
+    0004  00 00 00 09                            correlation_id (INT32) = 9
+    0008  00                                     header tagged fields (TAGGED_FIELDS) = none
+    0009  02 3e 6e c3 41 71 ce 41 0a ad d5 1c .. body (raw) = 57 bytes
+
+[conn 4, broker-1] #5  CLIENT -> BROKER  Produce v13  (header v2, 148 bytes on the wire, +173ms)
+    0000  00 00 00 90                            message_size (INT32) = 144
+    0004  00 00                                  request_api_key (INT16) = 0
+    0006  00 0d                                  request_api_version (INT16) = 13
+    0008  00 00 00 0a                            correlation_id (INT32) = 10
+    000c  00 0f 66 69 72 73 74 2d 63 61 6c 6c .. client_id (NULLABLE_STRING) = "first-call-demo"
+    001d  00                                     header tagged fields (TAGGED_FIELDS) = none
+    001e  00                                     transactional_id (COMPACT_STRING, len+1=0) = null
+    001f  ff ff                                  acks (INT16) = -1
+    0021  00 00 75 30                            timeout_ms (INT32) = 30000
+    0025  02                                     topic_data (COMPACT_ARRAY, len+1=2) = 1 entries
+    0026  3e 6e c3 41 71 ce 41 0a ad d5 1c a9 .. topic_id (UUID) = 3e6ec341-71ce-410a-add5-1ca9deb2f2e5
+    0036  02                                     partition_data (COMPACT_ARRAY, len+1=2) = 1 entries
+    0037  00 00 00 02                            partition_index (INT32) = 2
+    003b  56 00 00 00 00 00 00 00 00 00 00 00 .. records (COMPACT_BYTES) = 85 bytes
+    0091  00                                     partition tagged fields (TAGGED_FIELDS) = none
+    0092  00                                     topic tagged fields (TAGGED_FIELDS) = none
+    0093  00                                     body tagged fields (TAGGED_FIELDS) = none
+
+[conn 4, broker-1] #6  BROKER -> CLIENT  Produce v13 response  (header v1, 66 bytes on the wire, round trip 14301 us, +187ms)
+    0000  00 00 00 3e                            message_size (INT32) = 62
+    0004  00 00 00 0a                            correlation_id (INT32) = 10
+    0008  00                                     header tagged fields (TAGGED_FIELDS) = none
+    0009  02 3e 6e c3 41 71 ce 41 0a ad d5 1c .. body (raw) = 57 bytes
+
+==== connection 4 to broker-1 closed: 6 frames, 276 bytes client->broker, 972 bytes broker->client ====
+
+==== connection 6 to broker-3 closed: 4 frames, 230 bytes client->broker, 946 bytes broker->client ====
+
+==== connection 3 to broker-1 closed: 6 frames, 168 bytes client->broker, 1173 bytes broker->client ====
+
+==== connection 5 to broker-2 closed: 4 frames, 230 bytes client->broker, 946 bytes broker->client ====

@@ -88,7 +88,14 @@ ApiVersions is answered whether or not the client has authenticated.
 
 Kafka 4.0 removed support for old protocol API versions. Confluent documents the new baseline as Kafka 2.1.0 clients (Confluent Cloud, "Client Deprecation in Confluent Cloud"). The 4.4 protocol page did not show this in the sections read. Verify what the running broker reports as `min_version` per API, and show it as a table in the tutorial.
 
-## 8. Sources
+## 8. With more than one broker
+
+- Bootstrap addresses are only used to fetch Metadata. The brokers in the response carry node id, host and port, taken from each broker's `advertised.listeners`. Every later connection goes to those addresses, so a wrong advertised address breaks the client even when the bootstrap address works.
+- Metadata also lists, per partition, the leader, replicas and in-sync replicas. A producer sends each Produce request to the leader of the partition it targets, so one client holds connections to several brokers.
+- ApiVersions is per connection. Each new connection starts with its own ApiVersions request, carrying the node id the client expects at the other end.
+- Connections are reused when two partitions share a leader.
+
+## 9. Sources
 
 - Apache Kafka 4.4 protocol: https://kafka.apache.org/44/design/protocol/
 - KIP-35 retrieving protocol version: https://cwiki.apache.org/confluence/display/KAFKA/KIP-35+-+Retrieving+protocol+version

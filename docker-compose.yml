@@ -1,19 +1,46 @@
+# Three KRaft brokers (each is broker + controller).
+# EXTERNAL is what clients use: advertised as the wire tap port, so every client connection crosses the tap.
+# INTERNAL is for broker-to-broker traffic inside the compose network and bypasses the tap.
+x-broker: &broker
+  image: apache/kafka:${KAFKA_VERSION:-4.4.0}
+  environment: &env
+    CLUSTER_ID: ${CLUSTER_ID}
+    KAFKA_PROCESS_ROLES: broker,controller
+    KAFKA_LISTENERS: EXTERNAL://:9092,INTERNAL://:29092,CONTROLLER://:9094
+    KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+    KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+    KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT
+    KAFKA_CONTROLLER_QUORUM_VOTERS: 1@broker1:9094,2@broker2:9094,3@broker3:9094
+    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+    KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+    KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+    KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+
 services:
-  broker:
-    image: apache/kafka:${KAFKA_VERSION:-4.4.0}
-    container_name: firstcall-broker
-    ports:
-      - "${BROKER_PORT:-9093}:9092"
+  broker1:
+    <<: *broker
+    container_name: firstcall-broker-1
+    hostname: broker1
+    ports: ["${BROKER_PORT_1:-9093}:9092"]
     environment:
+      <<: *env
       KAFKA_NODE_ID: 1
-      KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9094
-      # Advertise the proxy address, not the broker's own, so Metadata sends the client back through the tap.
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:${TAP_PORT:-19092}
-      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
-      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9094
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
-      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_ADVERTISED_LISTENERS: EXTERNAL://localhost:${TAP_PORT_1:-19092},INTERNAL://broker1:29092
+  broker2:
+    <<: *broker
+    container_name: firstcall-broker-2
+    hostname: broker2
+    ports: ["${BROKER_PORT_2:-9094}:9092"]
+    environment:
+      <<: *env
+      KAFKA_NODE_ID: 2
+      KAFKA_ADVERTISED_LISTENERS: EXTERNAL://localhost:${TAP_PORT_2:-19093},INTERNAL://broker2:29092
+  broker3:
+    <<: *broker
+    container_name: firstcall-broker-3
+    hostname: broker3
+    ports: ["${BROKER_PORT_3:-9095}:9092"]
+    environment:
+      <<: *env
+      KAFKA_NODE_ID: 3
+      KAFKA_ADVERTISED_LISTENERS: EXTERNAL://localhost:${TAP_PORT_3:-19094},INTERNAL://broker3:29092

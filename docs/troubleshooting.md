@@ -31,4 +31,10 @@ The decoder tried to read an ApiVersions v99 body with the v5 layout. Fix: only 
 
 ## The client bypasses the tap
 
-If the broker advertises its own address (for example `localhost:9093`), the first connection goes through the tap but the second does not. That is why `docker-compose.yml` sets `KAFKA_ADVERTISED_LISTENERS` to the tap port.
+If a broker advertises its own address (for example `localhost:9093`), the first connection goes through the tap but later ones do not. That is why each broker in `docker-compose.yml` advertises its own tap port on the `EXTERNAL` listener.
+
+The brokers cannot use that address among themselves, because inside the compose network `localhost:19092` is not another broker. So there is a second listener, `INTERNAL` (`broker1:29092` and so on), used for inter-broker traffic and for creating the topic. That traffic bypasses the tap on purpose, so the tap shows only what a client sees.
+
+## Frame counts differ between runs
+
+A freshly started cluster can answer the first InitProducerId with `COORDINATOR_LOAD_IN_PROGRESS` (error 14), and the client retries, adding 2 frames. Run `make demo` straight after `make up` to see it, and again a minute later to see the warm result. Both are in `logs/`.
